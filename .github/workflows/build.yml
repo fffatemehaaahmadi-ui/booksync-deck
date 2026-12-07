@@ -1,0 +1,15 @@
+name: Build Presentation
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install python-pptx && python make_ppt.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: booksync-pptx
+          path: BookSync-Pitch-Deck-v4.pptx
